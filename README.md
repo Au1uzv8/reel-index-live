@@ -1,10 +1,9 @@
 # REEL INDEX — Live Search
 
-Static, mobile-first PWA for answering “มีเรื่องนี้ในคลังไหม”.
+Static PWA that uses the same REEL INDEX design as the local app, for answering “มีเรื่องนี้ในคลังไหม” on any phone.
 
-- Search by Thai title, English title, original title, alias, year, or director
-- Displays only basic title-level information: year, IMDb rating, runtime, resolution, categories, and copy count
-- Does **not** expose drive letters, folder names, filenames, or local file paths
+- Search, filters, sorting, spotlight, detail view, comparison tray, and dark cinema styling match the local app
+- Shows basic metadata, HDD alias, relative folder, filename, and copy count; absolute drive paths and content hashes are not published
 - Works offline after first load and can be installed to a phone home screen
 
 The sanitized catalog in `data/catalog.json` is generated from the local REEL INDEX database.
