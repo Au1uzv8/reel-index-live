@@ -56,6 +56,8 @@ main, .topbar { position: relative; z-index: 2; }
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand-avatar { width: 38px; height: 38px; flex: none; border-radius: 50%; overflow: hidden; border: 1px solid rgba(237, 182, 78, .62); box-shadow: 0 0 0 3px rgba(237, 182, 78, .09); background: #161318; }
+.brand-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
 .brand-mark { display: inline-flex; align-items: center; gap: 3px; height: 28px; padding: 4px 6px; border: 1px solid var(--line-strong); }
 .brand-mark i { display: block; width: 5px; height: 100%; background: var(--gold); border-radius: 1px; opacity: .9; }
 .brand-mark i:nth-child(2) { height: 62%; align-self: flex-end; opacity: .55; }
@@ -414,6 +416,7 @@ input[type=range] { accent-color: var(--gold); flex: 1; min-width: 0; }
   .topbar { height: 66px; padding: 0 16px; }
   .brand-copy small { display: none; }
   .brand-copy strong { font-size: 15px; }
+  .brand-avatar { width: 34px; height: 34px; }
   .drive-status { max-width: 190px; font-size: 10px; padding: 6px 9px; }
   .top-actions .ghost-btn { display: none; }
   .hero { padding: 37px 17px 31px; min-height: 0; }
