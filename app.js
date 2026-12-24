@@ -667,7 +667,7 @@
       const refreshNetwork = () => {
         const ds = $("#driveStatus");
         if (!navigator.onLine) { ds.classList.add("offline"); ds.querySelector("span").textContent = "LIVE · ออฟไลน์"; }
-        else { ds.classList.remove("offline"); ds.querySelector("span").textContent = "LIVE · 2 คลังออนไลน์"; }
+        else { ds.classList.remove("offline"); ds.querySelector("span").textContent = "LIVE · 3 คลังออนไลน์"; }
       };
       refreshNetwork(); window.addEventListener("online", refreshNetwork); window.addEventListener("offline", refreshNetwork);
       await fetchWorks(true);

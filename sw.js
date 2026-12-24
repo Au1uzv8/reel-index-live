@@ -1,4 +1,4 @@
-const CACHE = "reel-index-live-v4";
+const CACHE = "reel-index-live-v5";
 const ASSETS = [
   "./", "./index.html", "./style.css", "./app.js", "./manifest.webmanifest",
   "./data/catalog.json", "./icons/icon-192.png", "./icons/icon-512.png"
