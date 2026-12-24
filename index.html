@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="ค้นหาว่ามีภาพยนตร์เรื่องนั้นอยู่ในคลังส่วนตัวหรือไม่ พร้อมรายละเอียดเบื้องต้น">
+  <title>REEL INDEX — มีเรื่องนี้ในคลังไหม</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="REEL INDEX Live Search">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-copy"><strong>REEL INDEX</strong><small>LIVE SEARCH</small></span>
+    </a>
+    <button id="installBtn" class="install-btn" type="button" hidden>ติดตั้งบนมือถือ</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span>SEARCH YOUR LIBRARY</span><i></i></div>
+      <h1>มีเรื่องนี้<br><em>ในคลังไหม</em></h1>
+      <p class="lede">พิมพ์ชื่อไทย ชื่ออังกฤษ หรือปีที่ฉาย แล้วดูว่ามีอยู่ในคลังและรายละเอียดเบื้องต้น</p>
+
+      <div class="search-shell" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+               placeholder="ค้นหา เช่น Saving Private Ryan, Parasite…" aria-label="ค้นหาภาพยนตร์ในคลัง">
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="ล้างคำค้นหา" hidden>×</button>
+      </div>
+
+      <div class="quick-row" id="quickRow" aria-label="คำค้นหาแนะนำ">
+        <span>ลองค้นหา</span>
+        <button type="button" data-quick="Saving Private Ryan">Saving Private Ryan</button>
+        <button type="button" data-quick="Parasite">Parasite</button>
+        <button type="button" data-quick="Pee Mak">Pee Mak</button>
+        <button type="button" data-quick="Interstellar">Interstellar</button>
+      </div>
+
+      <div class="catalog-meta" id="catalogMeta">
+        <div><strong id="metaTotal">—</strong><span>เรื่องในคลัง</span></div>
+        <div><strong id="metaVerified">—</strong><span>ยืนยันชื่อแล้ว</span></div>
+        <div><strong id="metaYear">—</strong><span>ปีที่เก่าสุด</span></div>
+      </div>
+    </section>
+
+    <section class="board">
+      <div class="board-head">
+        <div>
+          <div class="kicker" id="resultLabel">พร้อมค้นหา</div>
+          <p class="result-meta" id="resultMeta" aria-live="polite"></p>
+        </div>
+        <label class="type-filter">
+          <span>ชนิด</span>
+          <select id="typeFilter" aria-label="กรองตามชนิด">
+            <option value="ALL">ทั้งหมด</option>
+            <option value="MOV">ภาพยนตร์</option>
+            <option value="DOC">สารคดี</option>
+            <option value="SER">ซีรีส์</option>
+            <option value="UNRESOLVED">ยังไม่ยืนยันชื่อ</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="results" class="results" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden>
+        <div class="reel" aria-hidden="true"></div>
+        <h2>ไม่พบชื่อนี้ในคลัง</h2>
+        <p>ลองสะกดชื่อภาษาอังกฤษให้สั้นลง ตรวจปีที่ฉาย หรือค้นด้วยชื่อไทย</p>
+        <button id="resetBtn" class="ghost-btn" type="button">ล้างคำค้นหา</button>
+      </div>
+      <div class="more-wrap"><button id="moreBtn" class="ghost-btn" type="button" hidden>แสดงเพิ่ม</button></div>
+    </section>
+
+    <footer class="footer">
+      <p><strong>REEL INDEX</strong> · ข้อมูลค้นหาแบบอ่านอย่างเดียว ไม่แสดงตำแหน่งไฟล์หรือข้อมูลไดรฟ์</p>
+      <p class="fine">หากยังไม่เห็นชื่อที่ต้องการ อาจสะกดต่างจากชื่อในคลัง หรือเป็นรายการที่ยังไม่ยืนยันชื่อ · ข้อมูลภาพยนตร์จาก IMDb, Wikidata และ Wikipedia</p>
+      <p class="fine" id="installTip">ติดตั้งบนมือถือ: เปิดเมนูเบราว์เซอร์แล้วเลือก “เพิ่มไปที่หน้าจอโฮม” หรือ “ติดตั้งแอป”</p>
+    </footer>
+  </main>
+
+  <div id="offlineBar" class="offline-bar" hidden>ออฟไลน์ · กำลังใช้ข้อมูลที่บันทึกไว้ในเครื่อง</div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
